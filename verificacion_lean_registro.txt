@@ -1,0 +1,10 @@
+REGISTRO DE COMPILACION LEAN 4.36.0
+Paquete: 201_Teorema_14_Coeff_Q_No_Nulo_CierreMixtoAsimetrico
+Modulos: Teorema14CoeffQNoNulo.lean, Teorema14CoeffQNoNuloVerificado.lean
+EXIT_1=0
+EXIT_2=0
+'Teorema14CoeffQNoNuloVerificado.teorema_14_coeff_q_no_nulo' depends on axioms: [propext, Quot.sound]
+'Teorema14CoeffQNoNuloVerificado.motor1_coeff_q_es_impar' depends on axioms: [propext, Quot.sound]
+'Teorema14CoeffQNoNuloVerificado.motor2_cota_abs_ge_1' depends on axioms: [propext, Quot.sound]
+'Teorema14CoeffQNoNuloVerificado.motor3_contraejemplo_g_par' depends on axioms: [propext, Quot.sound]
+'Teorema14CoeffQNoNuloVerificado.teorema_maestro_14' depends on axioms: [propext, Quot.sound]

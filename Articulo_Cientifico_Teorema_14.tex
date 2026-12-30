@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{4em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\newcommand{\tablacaption}[1]{\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries No anulaci\'on por paridad del coeficiente $q$ en el cierre mixto asim\'etrico}\\[0.45em]
+{\large Teorema \#14 del \'Indice Maestro de MILO}\\[0.3em]
+{\small \path{CuadradosMagicos3x3.coeff_q_no_nulo}}\\[0.75em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+Demostramos y certificamos formalmente en Lean 4.36.0 + Mathlib el Teorema \#14 del \'Indice Maestro de MILO (\path{CuadradosMagicos3x3.coeff_q_no_nulo}), procedente de \path{FORMAL_N3/CierreMixtoAsimetrico.lean}. Para cualesquiera enteros $S, g, S_1, \mathrm{sgn}_1 \in \Z$ con $g$ y $S_1$ impares, se prueba que $\mathrm{sgn}_1 \cdot 2S - g S_1 \neq 0$. Demostramos adem\'as que dicha combinaci\'on es siempre impar, que satisface la cota estricta $|\mathrm{sgn}_1 \cdot 2S - g S_1| \ge 1$ y que la imparidad es indispensable.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos $3\times 3$ de cuadrados, cierre mixto asim\'etrico, paridad, no anulaci\'on, Lean 4.
+
+\section{Introducci\'on y alcance del resultado}
+
+En el cierre mixto asim\'etrico del Nivel~3 ($N_3$, $\omega(E) = 3$) para cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos~\cite{Bremner,Cain,RomeYamagishi,AuelSinger}, el archivo \path{FORMAL_N3/CierreMixtoAsimetrico.lean} encadena las divisibilidades especiales de $q$ y $p$ (Teoremas \#12 y \#13) con una garant\'ia crucial de no degeneraci\'on: el coeficiente lineal $\mathrm{sgn}_1 \cdot 2S - g S_1$ no puede anularse cuando $g$ y $S_1$ son impares. El Teorema \#14 certifica incondicionalmente esta no anulaci\'on mediante aritm\'etica de paridad elemental.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#14 y extensi\'on estructural.}
+\begin{enumerate}
+\item \textbf{(Teorema \#14, \texttt{coeff\_q\_no\_nulo})} Para todos $S, g, S_1, \mathrm{sgn}_1 \in \Z$, si $\mathrm{Odd}(g)$ y $\mathrm{Odd}(S_1)$, entonces $\mathrm{sgn}_1 \cdot 2S - g S_1 \neq 0$.
+\item \textbf{(Motor 1)} Imparidad exacta: $\mathrm{Odd}(\mathrm{sgn}_1 \cdot 2S - g S_1)$ con testigo expl\'icito $2(\mathrm{sgn}_1 S - k - 1) + 1$.
+\item \textbf{(Motor 2)} Cota de magnitud: $|\mathrm{sgn}_1 \cdot 2S - g S_1| \ge 1$.
+\item \textbf{(Motor 3)} Necesidad de la imparidad: si $g = 2$ (par), entonces $1 \cdot 2 \cdot 1 - 2 \cdot 1 = 0$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#14 certifica incondicionalmente que $\mathrm{sgn}_1 \cdot 2S - g S_1$ es impar y no nulo siempre que $g$ y $S_1$ sean impares. No cierra por s\'i solo el cierre mixto asim\'etrico completo, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+
+\section{Estructura de paridad y refuerzo a $|\mathrm{sgn}_1 \cdot 2S - g S_1| \ge 1$}
+
+El argumento es tan limpio como indestructible: el producto de dos enteros impares $g$ y $S_1$ es siempre impar (\texttt{Odd.mul}), es decir, existe $k \in \Z$ tal que $g S_1 = 2k + 1$. Por su parte, el t\'ermino $\mathrm{sgn}_1 \cdot 2S = 2(\mathrm{sgn}_1 S)$ es siempre par, sin importar el valor ni el signo de $\mathrm{sgn}_1$ ni de $S$. En consecuencia,
+\[
+\mathrm{sgn}_1 \cdot 2S - g S_1 = 2(\mathrm{sgn}_1 S) - (2k + 1) = 2(\mathrm{sgn}_1 S - k - 1) + 1,
+\]
+lo cual es un entero impar (Motor~1). Puesto que $0 = 2 \cdot 0$ es par, ning\'un entero impar puede ser igual a $0$, probando inmediatamente el Teorema \#14 y la cota $|\mathrm{sgn}_1 \cdot 2S - g S_1| \ge 1$ (Motor~2).
+
+\begin{center}
+\tablacaption{Tabla 1: Verificaci\'on en SymPy de la paridad de $C = \mathrm{sgn}_1 \cdot 2S - g S_1$ y contraejemplo.}
+\smallskip
+{\footnotesize
+\begin{tabular}{|c|c|c|c|r|c|l|}
+\hline
+$\mathrm{sgn}_1$ & $S$ & $g$ & $S_1$ & $C = \mathrm{sgn}_1 \cdot 2S - g S_1$ & $C \bmod 2$ & Estado \\
+\hline
+$+1$ & $0$ & $1$ & $1$ & $-1$ & $1$ (impar) & No nulo ($|C| = 1$) \\
+$+1$ & $2$ & $3$ & $1$ & $1$ & $1$ (impar) & No nulo ($|C| = 1$) \\
+$-1$ & $3$ & $5$ & $3$ & $-21$ & $1$ (impar) & No nulo ($|C| = 21$) \\
+$+1$ & $1$ & $2$ (par) & $1$ & $0$ & $0$ (par) & Contraejemplo (Motor 3) \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Necesidad de las hip\'otesis y conexi\'on con los Teoremas \#13 y \#15}
+
+Si se relaja cualquiera de las dos hip\'otesis de imparidad ($\mathrm{Odd}(g)$ u $\mathrm{Odd}(S_1)$), el producto $g S_1$ pasa a ser par y puede cancelarse exactamente con $\mathrm{sgn}_1 \cdot 2S$, como muestra el contraejemplo $(S, g, S_1, \mathrm{sgn}_1) = (1, 2, 1, 1)$ del Motor~3. En el cierre mixto asim\'etrico de $N_3$, esta no anulaci\'on garantiza que el coeficiente $C_q = \mathrm{sgn}_1 \cdot 2S - g S_1$ es un entero no nulo que puede cancelar y acotar al par\'ametro $I$ en el Teorema \#15 (\texttt{cota\_I\_desde\_especial\_q}).
+
+
+
+\section{Ubicaci\'on en el Programa MILO, niveles $N_k$ y arquitectura de las ocho sumas m\'agicas}
+
+Un cuadrado m\'agico $3\times 3$ de cuadrados perfectos estrictamente positivos se escribe mediante nueve enteros positivos dos a dos distintos $z_1, \dots, z_9 \in \Z_{>0}$ con $\gcd(z_1, \dots, z_9) = 1$, dispuestos en una matriz $M = (z_{ij}^2)_{1 \le i, j \le 3}$ cuyas tres filas, tres columnas y dos diagonales suman todas $3E^2$, siendo $E^2$ la entrada central. En coordenadas centradas alrededor de $E^2$, las cuatro parejas sim\'etricas respecto al centro satisfacen simult\'aneamente
+\[
+z_k^2 + z_{10-k}^2 = 2 E^2 \qquad (k = 1, 2, 3, 4),
+\]
+lo cual obliga a que todo factor primo impar de $E$ que divida a diferencias no triviales sea congruente con $1 \pmod{4}$ y gobierna la descomposici\'on en el anillo de enteros gaussianos $\Z[i]$. El Programa MILO estratifica el problema seg\'un $\omega(E)$ (n\'umero de primos distintos $p \equiv 1 \pmod{4}$ del centro): los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados, y el bloque de investigaci\'on actual aborda sistem\'aticamente las ramas, familias infinitas y cajas residuales del Nivel~3 ($N_3$, $\omega(E) = 3$).
+
+\begin{center}
+\tablacaption{Tabla de contexto MILO: Estratificaci\'on del problema $9/9$ estrictamente positivo por niveles $N_k$.}
+\smallskip
+{\scriptsize
+\begin{tabular}{|p{2.2cm}|p{3.2cm}|p{3.8cm}|p{4.6cm}|}
+\hline
+Nivel MILO & Soporte del centro $E$ & Estado en MILO & Referencias y control \\
+\hline
+Nivel 1 ($N_1$) & $\omega(E) = 1$ ($p \equiv 1 \bmod 4$) & Cerrado formalmente & Sin soluciones $9/9$ primitivas \\
+Nivel 2 ($N_2$) & $\omega(E) = 2$ ($p_1 p_2$) & Cerrado formalmente & Centros testigo $221, 325, 425$ \\
+Nivel 3 ($N_3$) & $\omega(E) = 3$ ($p_1 p_2 p_3$) & Frontera activa (este trabajo) & Ramas $c = 1, 2, 3$ y bloques \\
+Nivel $\ge 4$ & $\omega(E) \ge 4$ & Abierto en $9/9$ & Fuera del alcance de este teorema \\
+\hline
+\end{tabular}}
+\end{center}
+
+Cada teorema certificado en el \'Indice Maestro constituye un eslab\'on verificable e independiente dentro de esta arquitectura, ya sea cerrando una rama de obstrucci\'on local, acotando una caja diof\'antica o auditando un paso algebraico de descenso. Asimismo, toda construcci\'on o criba se contrasta frente al cuadrado m\'agico $7/9$ de referencia (AB1) y a los centros $221$, $325$ y $425$, asegurando que ninguna rotaci\'on, reflexi\'on ni reescalamiento trivial se confunda con un testigo genuino.
+
+En t\'erminos metodol\'ogicos, el flujo de trabajo de MILO exige cuatro garant\'ias concurrentes antes de incorporar un resultado al \'Indice Maestro: (i) declaraci\'on expl\'icita del dominio aritm\'etico ($\Z$, $\N$ o $\Z/m\Z$) y de las condiciones de positividad estricta $+z^2 > 0$, distinci\'on y primitividad; (ii) derivaci\'on algebraica completa sin saltos l\'ogicos ni fuerza bruta ciega; (iii) auditor\'ia independiente en aritm\'etica exacta de Python/SymPy sobre identidades, fronteras y contraejemplos de necesidad; y (iv) certificaci\'on formal en Lean 4.36.0 + Mathlib con cero \texttt{sorry}, cero \texttt{sorryAx}, ausencia de \texttt{native\_decide} y trazabilidad de axiomas mediante \texttt{\#print axioms}.
+
+\medskip
+\noindent\textbf{Deduplicaci\'on por simetr\'ia di\'edrica $D_4$ y criterio de novedad.}
+Dado cualquier cuadrado m\'agico $3\times 3$, el grupo di\'edrico $D_4$ de orden $8$ (cuatro rotaciones y cuatro reflexiones) y los cambios de escala homog\'eneos $z_j \mapsto \lambda z_j$ ($\lambda \in \Z_{>0}$) generan soluciones equivalentes. En MILO, todo candidato se reduce primero por primitividad ($\gcd(z_1, \dots, z_9) = 1$) y se normaliza m\'odulo $D_4$, distinguiendo expl\'icitamente cuadrados perfectos estrictamente positivos ($+z^2 > 0$) de extensiones con signo o gaussianas. Este protocolo evita falsos positivos y garantiza que cada exclusi\'on o cota certificada en $N_3$ act\'ue sobre el espacio genuino de \'orbitas primitivas.
+
+\begin{center}
+\tablacaption{Tabla de axiomas est\'andar: Interpretaci\'on de las salidas de \texttt{\#print axioms} en Lean 4.36.0.}
+\smallskip
+{\scriptsize
+\begin{tabular}{|p{3.4cm}|p{5.6cm}|p{5.0cm}|}
+\hline
+Axioma en Lean 4 & Significado fundacional & Estatus en MILO \\
+\hline
+\texttt{propext} & Extensionalidad proposicional ($P \leftrightarrow Q \implies P = Q$) & Est\'andar, aceptado \\
+\texttt{Quot.sound} & Correcci\'on de tipos cociente (\texttt{ZMod}, $\Z$) & Est\'andar, aceptado \\
+\texttt{Classical.choice} & Elecci\'on cl\'asica (t\'acticas \texttt{linarith}/\texttt{omega}) & Est\'andar, aceptado \\
+\texttt{sorryAx} / \texttt{ofReduceBool} & Prueba incompleta o \texttt{native\_decide} & \textbf{Prohibido ($0$ ocurrencias)} \\
+\hline
+\end{tabular}}
+\end{center}
+
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib y auditor\'ia SymPy}
+
+La certificaci\'on formal del Teorema \#14 sigue una arquitectura modular en dos capas dise\~nada para maximizar la transparencia y reproducibilidad:
+\begin{enumerate}
+\item \textbf{Extracto puro autocontenido:} el archivo fuente Lean del extracto preserva fielmente las definiciones y el enunciado original de \path{FORMAL_N3/CierreMixtoAsimetrico.lean} (L29--L34), con importaciones focalizadas de Mathlib y compilaci\'on en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}).
+\item \textbf{M\'odulo de puente y motores:} el archivo verificado importa el extracto compilado, expone el puente algebraico directo al Teorema \#14, demuestra los motores estructurales de optimidad, testigos y necesidad de hip\'otesis, ensambla el Teorema Maestro y ejecuta \texttt{\#print axioms} sobre cada declaraci\'on.
+\item \textbf{Auditor\'ia independiente en SymPy:} todas las identidades simb\'olicas, factorizaciones, residuos modulares, testigos y contraejemplos han sido recalculados en aritm\'etica exacta de Python/SymPy de forma independiente a Lean 4.
+\end{enumerate}
+
+La compilaci\'on en serie confirm\'o \texttt{EXIT\_CODE = 0} en ambos archivos, cero ocurrencias de \texttt{sorry} y \texttt{sorryAx}, ausencia absoluta de \texttt{native\_decide} y dependencia exclusiva de los axiomas est\'andar de Lean 4 (\texttt{propext}, \texttt{Quot.sound} y, cuando intervienen t\'acticas cl\'asicas, \texttt{Classical.choice}).
+
+\begin{center}
+\tablacaption{Tabla final: Correspondencia formal en Lean 4.36.0 + Mathlib para el Teorema \#14.}
+\smallskip
+{\scriptsize
+\begin{tabular}{|p{6.1cm}|p{5.0cm}|p{3.1cm}|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas (\texttt{\#print axioms}) \\
+\hline
+\path{teorema_14_coeff_q_no_nulo} & Puente directo al Teorema \#14 & Est\'andar (ver log) \\
+\path{motor1_coeff_q_es_impar} & Imparidad exacta $\mathrm{Odd}(\mathrm{sgn}_1\cdot 2S - gS_1)$ & Est\'andar (ver log) \\
+\path{motor2_cota_abs_ge_1} & Cota estricta $|\mathrm{sgn}_1\cdot 2S - gS_1| \ge 1$ & Est\'andar (ver log) \\
+\path{motor3_contraejemplo_g_par} & Contraejemplo $g = 2$ (necesidad) & Est\'andar (ver log) \\
+\path{teorema_maestro_14} & Conjunci\'on maestra del Teorema \#14 & Est\'andar (ver log) \\
+\hline
+\end{tabular}}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297.
+\bibitem{Cain} A. J. Cain, \emph{Nine squares in a $3\times 3$ magic square}, notas de investigaci\'on y s\'intesis del problema cl\'asico.
+\bibitem{RomeYamagishi} N. Rome y S. Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, 2024.
+\bibitem{AuelSinger} A. Auel y N. Singer, \emph{Arithmetic geometry of magic squares of squares}, 2024.
+\bibitem{MILOsrc} G. A. Rojas Avil\'es, \emph{Fuente formal en MILO: \path{FORMAL_N3/CierreMixtoAsimetrico.lean} (L29--L34)}, Honda, Tolima, 2026.
+\bibitem{MILOdemo} G. A. Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#14 de MILO}, documento adjunto, 30 de diciembre de 2026.
+\end{thebibliography}
+
+\end{document}

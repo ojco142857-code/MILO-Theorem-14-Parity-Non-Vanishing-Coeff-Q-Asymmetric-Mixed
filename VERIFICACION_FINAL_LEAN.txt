@@ -1,0 +1,13 @@
+VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — 201_Teorema_14_Coeff_Q_No_Nulo_CierreMixtoAsimetrico
+Fecha local: 2026-12-30 (Honda, Tolima, Colombia)
+LEAN_NUM_THREADS=1 | lean -j 1
+Teorema14CoeffQNoNulo.lean EXIT_CODE=0
+Teorema14CoeffQNoNuloVerificado.lean EXIT_CODE=0
+sorry: 0 | sorryAx: 0 | native_decide: 0
+
+=== Salida de #print axioms (Teorema14CoeffQNoNuloVerificado.lean) ===
+'Teorema14CoeffQNoNuloVerificado.teorema_14_coeff_q_no_nulo' depends on axioms: [propext, Quot.sound]
+'Teorema14CoeffQNoNuloVerificado.motor1_coeff_q_es_impar' depends on axioms: [propext, Quot.sound]
+'Teorema14CoeffQNoNuloVerificado.motor2_cota_abs_ge_1' depends on axioms: [propext, Quot.sound]
+'Teorema14CoeffQNoNuloVerificado.motor3_contraejemplo_g_par' depends on axioms: [propext, Quot.sound]
+'Teorema14CoeffQNoNuloVerificado.teorema_maestro_14' depends on axioms: [propext, Quot.sound]
